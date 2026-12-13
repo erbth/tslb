@@ -52,7 +52,7 @@ class LinkListFetcher(BaseFetcher):
         # Try to find base url
         head = b.find('head')
         base_url = re.sub(r'/[^/]+\.html', '', url) + '/'
-        if base_tag:=head.find('base'):
+        if head and (base_tag:=head.find('base')):
             if base_tag_href:=base_tag.get('href'):
                 base_url = base_tag_href
 

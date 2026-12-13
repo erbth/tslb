@@ -3,6 +3,7 @@
 Download missing archives
 """
 import os
+import re
 import subprocess
 import sys
 import tslb.database as db
@@ -56,7 +57,7 @@ def check_for_missing_archives(arch):
                             if uv:
                                 if '.git' in uv.download_url or \
                                         archive.endswith('.tar') or \
-                                        urllib.parse.unquote(uv.download_url.split('/')[-1]) == archive:
+                                        urllib.parse.unquote(re.sub(r'#.+$', '', uv.download_url.split('/')[-1])) == archive:
                                     print("  Archive available from '%s'." % uv.download_url)
                                     if query_user_input("  select to download?", "yN") == 'y':
                                         archive_urls.append(
