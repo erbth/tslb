@@ -72,9 +72,9 @@ class GitTagFetcher(BaseFetcher):
                 if m:
                     v_str = m[1]
 
-            # Used by expat and ipmitool
+            # Used by expat, gengetopt, and ipmitool
             if not v_str:
-                m = re.match(r'^[A-Z]+_([0-9]+(_[0-9]+)*)$', tag)
+                m = re.match(r'^[A-Za-z]+_([0-9]+(_[0-9]+)*)$', tag)
                 if m:
                     v_str = m[1].replace('_', '.')
 

@@ -19,12 +19,17 @@ from tslb.parse_utils import is_yes, query_user_input
 from tslb_source_package_retrieval.fetchers.base_fetcher import parse_querystring
 
 
-def check_for_missing_archives(arch):
+def check_for_missing_archives(arch, pkg_list):
     # [(url, signature url)]
     archive_urls = []
 
     # Collect archives to download
     names = spkg.SourcePackageList(arch).list_source_packages()
+
+    # Filter list of packages to check if requested
+    if pkg_list:
+        names = [n for n in names if n in pkg_list]
+
     i = 0
     while i < len(names):
         name = names[i]
@@ -189,8 +194,8 @@ def check_for_missing_archives(arch):
 
 # Download archives
 def main():
-    if len(sys.argv) != 2:
-        print("Usage: %s <architecture>" % sys.argv[0])
+    if len(sys.argv) < 2:
+        print("Usage: %s <architecture> [<source package>, ...]" % sys.argv[0])
         exit(1)
 
     try:
@@ -200,7 +205,7 @@ def main():
         exit(1)
 
     print("Checking for missing archives of enabled source package versions...")
-    check_for_missing_archives(arch)
+    check_for_missing_archives(arch, sys.argv[2:])
 
 if __name__ == '__main__':
     main()
